@@ -21,4 +21,14 @@ The problem with v1: I used the Thinking Machines Inkling 2 Mini model. Why? I h
 
 This time, I used AI to write the env var portion, some of the extraction prompts, and the chemical name and formula deterministic normalization. I also slightly increased the scope of entities I was modeling — this time, I collected Regulators, who use Regulations to regulate Chemicals and Sources.
 
-So far, I’ve produced **REPORT.md**, which summarizes the most harmful/least regulated chemicals, the most important disruptions, and the worst exposure sources. As a follow-up, it would be really nice to know which regulators are responsible for each of these (does not require more extraction) and which specific brands or companies are to be avoided for exposures (requires more extraction).
+So far, I’ve produced **REPORT.md**, which answers these questions:
+* Which chemicals are the most harmful and least regulated?
+* Which chemical disruptions are the most impactful and to whom?
+* What is the worst exposure source of EDCs?
+There was very little thought behind these questions, it was simply a validation of the data collection and synthesis mechanism. I did not ask questions about regulators, even though I collected data about this. While the goal of this project is to be able to answer questions that have little thought behind them, asking the right questions will be an important part of the development process.
+
+After reading the report, I have come up with the following areas for improvement:
+* entities are allowed to be nonspecific -- "adverse impacts" are an allowed Disruption, "everyday household environment" is an allowed Exposure, etc. Fixing this will likely require changing prompts.
+* Evidences are allowed to be the survey itself -- when I came up with the entity, I envisioned Evidence being the source the survey cited, not the survey itself. 
+* the data and report are not formatted enough -- there are formatting issues in the prompt responses, the chemical formula is not always present, entity names are nonstandardized. Fixing this will require more deterministic logic.
+* the LLM cost is untracked -- my baseline for this project is a conversation with Claude Code, where I asked it to summarize the document and it read the entire PDF 7 times. I am aiming to come up with a reasonable report using 2 reads of the entire survey.
